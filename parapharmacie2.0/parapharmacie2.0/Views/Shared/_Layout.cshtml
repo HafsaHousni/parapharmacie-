@@ -1,0 +1,290 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Para2.0</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+
+
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        body {
+            background-color: #f8f9f8;
+        }
+
+        /* Navbar blanche avec trait vert */
+        .navbar-top {
+            background: #ffffff;
+            border-bottom: 4px solid #2e7d32;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .navbar-brand img {
+            height: 55px;
+        }
+
+        /* Boutons */
+        .btn-green {
+            background-color: #2e7d32;
+            color: #fff;
+            border-radius: 20px;
+        }
+
+            .btn-green:hover {
+                background-color: #1b5e20;
+                color: #fff;
+            }
+
+        .btn-outline-green {
+            border: 2px solid #2e7d32;
+            color: #2e7d32;
+            border-radius: 20px;
+        }
+
+            .btn-outline-green:hover {
+                background-color: #2e7d32;
+                color: #fff;
+            }
+
+        /* Nom utilisateur */
+        .user-name {
+            font-weight: 600;
+            color: #2e7d32;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #f1f1f1;
+            padding: 1rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Barre de recherche */
+        #searchInput {
+            width: 0;
+            transition: width 0.3s;
+        }
+
+        #searchResults div:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-top">
+        <div class="container">
+
+            <!-- MENU ICON -->
+            <i class="bi bi-list fs-2 me-3"
+               id="menuToggle"
+               style="cursor:pointer;"></i>
+
+
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                <img src="~/images/paralogo.png" alt="Para2.0" class="me-2" />
+                <strong class="text-success fs-5">Para2.0</strong>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <!-- Liens principaux -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item me-2">
+                        <a class="btn btn-outline-green" asp-controller="Home" asp-action="Index">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-green" asp-controller="Home" asp-action="Privacy">À propos</a>
+                    </li>
+                </ul>
+
+                <!-- ===== SEARCH NAVBAR ===== -->
+                <div class="position-relative d-flex align-items-center ms-3">
+
+                    <!-- Icône loupe -->
+                    <i class="bi bi-search fs-4 text-success"
+                       id="searchIcon"
+                       style="cursor:pointer;"></i>
+
+                    <!-- Input caché -->
+                    <input type="text"
+                           id="searchInput"
+                           class="form-control form-control-sm ms-2"
+                           placeholder="Rechercher un produit..."
+                           style="width:0; opacity:0; transition:all .3s ease;"
+                           autocomplete="off" />
+
+                    <!-- Résultats -->
+                    <div id="searchResults"
+                         class="position-absolute bg-white border rounded shadow"
+                         style="top:45px; right:0; width:320px; display:none; z-index:2000;">
+                    </div>
+                </div>
+
+                <!-- Zone Identity -->
+                <div class="d-flex align-items-center">
+                    @if (User.Identity?.IsAuthenticated ?? false)
+                    {
+                        <span class="me-3 user-name">
+                            <i class="bi bi-person-circle"></i> @User.Identity.Name
+                        </span>
+
+                        <form asp-area="Identity" asp-page="/Account/Logout" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-outline-danger rounded-pill">
+                                <i class="bi bi-box-arrow-right"></i> Déconnexion
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="btn btn-green me-2" asp-area="Identity" asp-page="/Account/Login">
+                            <i class="bi bi-box-arrow-in-right"></i> Connexion
+                        </a>
+
+                        <a class="btn btn-outline-green" asp-area="Identity" asp-page="/Account/Register">
+                            <i class="bi bi-person-plus"></i> Inscription
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENU -->
+    <div class="container mt-4">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center mt-5 py-3 text-muted border-top">
+        &copy; @DateTime.Now.Year - Para2.0
+    </footer>
+
+
+    <!-- OVERLAY -->
+    <div id="menuOverlay"></div>
+
+    <!-- SIDE MENU -->
+    <div id="sideMenu">
+
+        <div class="side-header">
+            <span class="fw-bold text-success fs-5">Catégories</span>
+            <i class="bi bi-x-lg" id="closeMenu"></i>
+        </div>
+
+        <ul class="menu-list">
+
+            <!-- PROMOTIONS -->
+            <li class="menu-item no-sub">
+                <i class="bi bi-fire text-danger"></i>
+                Promotions
+            </li>
+
+            <!-- VISAGE -->
+            <li class="menu-item has-sub">
+                <div class="menu-title">
+                    <span><i class="bi bi-droplet"></i> Visage</span>
+                    <i class="bi bi-chevron-right arrow"></i>
+                </div>
+                <ul class="submenu">
+                    <li>Nettoyants & Démaquillants</li>
+                    <li>Soins anti-âge</li>
+                    <li>Soins anti-taches</li>
+                    <li>Skincare</li>
+                </ul>
+            </li>
+
+            <!-- CORPS -->
+            <li class="menu-item has-sub">
+                <div class="menu-title">
+                    <span><i class="bi bi-person"></i> Corps</span>
+                    <i class="bi bi-chevron-right arrow"></i>
+                </div>
+                <ul class="submenu">
+                    <li>Hygiène</li>
+                    <li>Skincare</li>
+                    <li>Soins des mains</li>
+                </ul>
+            </li>
+
+            <!-- SOLAIRES -->
+            <li class="menu-item has-sub">
+                <div class="menu-title">
+                    <span><i class="bi bi-brightness-high"></i> Solaires</span>
+                    <i class="bi bi-chevron-right arrow"></i>
+                </div>
+                <ul class="submenu">
+                    <li>Écrans solaires</li>
+                    <li>Bébé & Enfants</li>
+                    <li>Soins solaires</li>
+                </ul>
+            </li>
+
+            <!-- CHEVEUX & HYGIENE INTIME -->
+            <li class="menu-item has-sub">
+                <div class="menu-title">
+                    <span><i class="bi bi-scissors"></i> Cheveux & Hygiène intime</span>
+                    <i class="bi bi-chevron-right arrow"></i>
+                </div>
+                <ul class="submenu">
+                    <li>Hygiène intime</li>
+                    <li>Shampoings</li>
+                    <li>Soins & Colorations</li>
+                </ul>
+            </li>
+
+            <!-- BÉBÉS -->
+            <li class="menu-item has-sub">
+                <div class="menu-title">
+                    <span><i class="bi bi-emoji-smile"></i> Bébés</span>
+                    <i class="bi bi-chevron-right arrow"></i>
+                </div>
+                <ul class="submenu">
+                    <li>Hygiène & Bain bébé</li>
+                    <li>Soins bébé</li>
+                    <li>Puériculture</li>
+                </ul>
+            </li>
+
+            <!-- DENTAIRE & SANTÉ -->
+            <li class="menu-item has-sub">
+                <div class="menu-title">
+                    <span><i class="bi bi-heart-pulse"></i> Dentaire & Santé</span>
+                    <i class="bi bi-chevron-right arrow"></i>
+                </div>
+                <ul class="submenu">
+                    <li>Dentaire</li>
+                    <li>Santé</li>
+                </ul>
+            </li>
+
+            <!-- NOS MARQUES -->
+            <li class="menu-item no-sub">
+                <i class="bi bi-award"></i>
+                Nos marques
+            </li>
+
+        </ul>
+    </div>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

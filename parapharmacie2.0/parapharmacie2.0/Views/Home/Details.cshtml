@@ -1,0 +1,16 @@
+﻿@model parapharmacie2._0.Models.Produit
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <img src="@(string.IsNullOrEmpty(Model.Image) ? "/images/default.png" : "/images/" + Model.Image)"
+             class="img-fluid rounded shadow">
+    </div>
+    <div class="col-md-7">
+        <h2 class="fw-bold text-success">@Model.Nom</h2>
+        <p><strong>Prix : </strong>@Model.Prix DH</p>
+        <p><strong>Catégorie : </strong>@Model.Categorie</p>
+        <a asp-action="AjouterAuPanier" asp-route-id="@Model.IdProduit" class="btn btn-custom btn-lg mt-3">
+            <i class="bi bi-cart-plus"></i> Ajouter au panier
+        </a>
+    </div>
+</div>

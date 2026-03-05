@@ -1,0 +1,65 @@
+﻿@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height:80vh;">
+    <div class="card shadow-lg p-4" style="width:100%; max-width:400px; border-radius:20px;">
+        <h2 class="text-center text-success mb-4">Connexion</h2>
+
+        <form method="post" id="account">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email" class="form-control" autocomplete="username" placeholder="name@example.com" />
+                <label asp-for="Input.Email">Email</label>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password" class="form-control" autocomplete="current-password" placeholder="Mot de passe" />
+                <label asp-for="Input.Password">Mot de passe</label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="Input.RememberMe" class="form-check-input" id="rememberMe" />
+                <label class="form-check-label" asp-for="Input.RememberMe">Se souvenir de moi</label>
+            </div>
+
+            <button type="submit" class="btn btn-green w-100 mb-2">
+                <i class="bi bi-box-arrow-in-right"></i> Connexion
+            </button>
+
+            <div class="text-center mb-3">
+                <a asp-page="./ForgotPassword" class="text-success">Mot de passe oublié ?</a>
+            </div>
+
+            <div class="text-center">
+                <span>Pas encore de compte ? </span>
+                <a asp-page="./Register" class="btn btn-outline-green btn-sm">Inscription</a>
+            </div>
+        </form>
+
+        @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+        {
+            <hr />
+            <div class="text-center">
+                <h6>Se connecter avec un autre service</h6>
+                @foreach (var provider in Model.ExternalLogins!)
+                {
+                    <form method="post" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" class="d-inline">
+                        <button type="submit" name="provider" value="@provider.Name" class="btn btn-outline-secondary m-1">
+                            @provider.DisplayName
+                        </button>
+                    </form>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

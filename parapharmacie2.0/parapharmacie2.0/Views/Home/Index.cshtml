@@ -1,0 +1,118 @@
+﻿@model IEnumerable<parapharmacie2._0.Models.Produit>
+
+<h2 class="text-center text-success fw-bold mb-4">Nos Produits</h2>
+
+<!-- ================= LISTE DES PRODUITS ================= -->
+<div class="row g-4">
+    @foreach (var produit in Model)
+    {
+        var imagePath = string.IsNullOrEmpty(produit.Image)
+        ? "/images/default.png"
+        : "/images/" + produit.Image;
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card product-card h-100">
+
+                <!-- IMAGE -->
+                <div class="product-image-wrapper">
+                    <img src="@imagePath"
+                         alt="@produit.Nom"
+                         class="product-img" />
+                </div>
+
+                <div class="card-body text-center d-flex flex-column">
+                    <h6 class="fw-bold mb-2">@produit.Nom</h6>
+                    <p class="text-success fw-bold fs-5 mb-3">@produit.Prix DH</p>
+
+                    <div class="mt-auto d-grid gap-2">
+                        <a asp-action="Details"
+                           asp-route-id="@produit.IdProduit"
+                           class="btn btn-outline-custom btn-sm">
+                            Voir le produit
+                        </a>
+
+                        <a asp-action="AjouterAuPanier"
+                           asp-route-id="@produit.IdProduit"
+                           class="btn btn-custom btn-sm">
+                            <i class="bi bi-cart-plus"></i> Ajouter au panier
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    }
+</div>
+
+
+<!-- ================= LES INDISPENSABLES ================= -->
+<section class="my-5">
+    <h3 class="text-center fw-bold mb-3">Les indispensables</h3>
+
+    <!-- ===== Boutons catégories ===== -->
+    <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+        <button class="btn btn-outline-custom btn-sm indispensable-btn active">
+            Nouveautés
+        </button>
+        <button class="btn btn-outline-custom btn-sm indispensable-btn">
+            Favoris
+        </button>
+        <button class="btn btn-outline-custom btn-sm indispensable-btn">
+            Bons plans
+        </button>
+    </div>
+
+    <!-- ===== Cartes ===== -->
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-3 col-sm-6">
+            <div class="card indispensable-card text-center">
+                <img src="/images/indispensables/bebe.jpg" class="card-img-top" alt="Bébé & Maman">
+                <div class="card-body">
+                    <h6 class="fw-bold">Bébé & Maman</h6>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card indispensable-card text-center">
+                <img src="/images/indispensables/visage.jpg" class="card-img-top" alt="Soins du visage">
+                <div class="card-body">
+                    <h6 class="fw-bold">Soins du visage</h6>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card indispensable-card text-center">
+                <img src="/images/indispensables/corps.jpg" class="card-img-top" alt="Soins du corps">
+                <div class="card-body">
+                    <h6 class="fw-bold">Soins du corps</h6>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card indispensable-card text-center">
+                <img src="/images/indispensables/cheveux.jpg" class="card-img-top" alt="Cheveux">
+                <div class="card-body">
+                    <h6 class="fw-bold">Cheveux</h6>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= BOUTIQUES PARTENAIRES ================= -->
+<section class="my-5 py-4 bg-light">
+    <h3 class="text-center fw-bold mb-4">Boutiques partenaires</h3>
+
+    <div class="d-flex justify-content-center align-items-center flex-wrap gap-4">
+        <img src="/images/partenaires/la-roche-posay.png" class="partner-logo">
+        <img src="/images/partenaires/avene.png" class="partner-logo">
+        <img src="/images/partenaires/bioderma.png" class="partner-logo">
+        <img src="/images/partenaires/uriage.png" class="partner-logo">
+        <img src="/images/partenaires/vichy.png" class="partner-logo">
+    </div>
+</section>
+

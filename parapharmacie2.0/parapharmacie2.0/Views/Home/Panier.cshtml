@@ -1,0 +1,30 @@
+﻿@model IEnumerable<parapharmacie2._0.Models.Produit>
+
+<h2 class="text-success fw-bold mb-4">Votre panier</h2>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Votre panier est vide.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Produit</th>
+                <th>Prix</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Nom</td>
+                    <td>@p.Prix DH</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4 class="text-end text-success">Total : @Model.Sum(p => p.Prix) DH</h4>
+}
